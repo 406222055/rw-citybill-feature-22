@@ -22,6 +22,58 @@ body {
   font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
 }
 
+.hidden {
+  display: none !important;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #172033 0%, #2563eb 100%);
+}
+
+.login-box {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.login-box h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  color: #1d2733;
+  text-align: center;
+}
+
+.login-sub {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.login-box form {
+  display: grid;
+  gap: 16px;
+}
+
+.login-hint {
+  margin-top: 20px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.login-hint p {
+  margin: 4px 0;
+}
+
 .app {
   min-height: 100vh;
   display: grid;
@@ -35,6 +87,31 @@ body {
   display: flex;
   flex-direction: column;
   gap: 36px;
+  min-height: 100vh;
+}
+
+.user-info {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.user-role {
+  font-size: 12px;
+  color: #b9c3d1;
+  margin-bottom: 12px;
+}
+
+button.small {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .brand {
@@ -298,6 +375,47 @@ th {
 .tag.cancelled {
   color: #991b1b;
   background: #fee2e2;
+}
+
+.tag.refunded {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+.view-section {
+  display: block;
+}
+
+.pricing-info {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.pricing-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.user-create-form {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.user-create-form h3 {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+}
+
+#pricingForm h3 {
+  margin: 16px 0 12px 0;
+  font-size: 15px;
+}
+
+#pricingForm h3:first-child {
+  margin-top: 0;
 }
 
 .actions {

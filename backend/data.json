@@ -1,7 +1,7 @@
 {
   "orders": [
     {
-      "id": "ord-d822a75aff25",
+      "id": "ord-5c70f837f03d",
       "orderNo": "ORD-20260619-001",
       "customerName": "星河便利店",
       "origin": "成都高新区仓",
@@ -17,10 +17,10 @@
       "urgentFee": 0,
       "totalFee": 12288,
       "status": "draft",
-      "createdAt": "2026-06-19T09:36:27.3801252+08:00"
+      "createdAt": "2026-06-20T10:07:14.8302265+08:00"
     },
     {
-      "id": "ord-d6287496e8a5",
+      "id": "ord-03c661d853df",
       "orderNo": "ORD-20260619-002",
       "customerName": "锦城生鲜",
       "origin": "龙泉分拨中心",
@@ -36,24 +36,104 @@
       "urgentFee": 4281,
       "totalFee": 28065,
       "status": "draft",
-      "createdAt": "2026-06-19T11:06:27.3801252+08:00"
+      "createdAt": "2026-06-20T11:37:14.8302265+08:00"
     }
   ],
   "settlements": [],
   "auditLogs": [
     {
-      "id": "log-66d34e5b18f4",
-      "orderId": "ord-d822a75aff25",
+      "id": "log-d05eae1b622c",
+      "orderId": "ord-5c70f837f03d",
       "action": "seed",
       "message": "初始化演示订单",
-      "createdAt": "2026-06-19T09:36:27.3801252+08:00"
+      "createdAt": "2026-06-20T10:07:14.8302265+08:00"
     },
     {
-      "id": "log-3933fc15cdf4",
-      "orderId": "ord-d6287496e8a5",
+      "id": "log-b13c09ed2289",
+      "orderId": "ord-03c661d853df",
       "action": "seed",
       "message": "初始化演示订单",
-      "createdAt": "2026-06-19T11:06:27.3801252+08:00"
+      "createdAt": "2026-06-20T11:37:14.8302265+08:00"
+    },
+    {
+      "id": "log-d755683d3648",
+      "orderId": "",
+      "userId": "usr-642b620e5399",
+      "userName": "系统管理员",
+      "action": "user_role",
+      "message": "修改用户角色：finance（财务 → 调度员）",
+      "createdAt": "2026-06-20T13:15:53.0635144+08:00"
+    },
+    {
+      "id": "log-5a5758dbe7a0",
+      "orderId": "",
+      "userId": "usr-642b620e5399",
+      "userName": "系统管理员",
+      "action": "user_role",
+      "message": "修改用户角色：finance（调度员 → 财务）",
+      "createdAt": "2026-06-20T13:16:23.9016488+08:00"
     }
-  ]
+  ],
+  "users": [
+    {
+      "id": "usr-642b620e5399",
+      "username": "admin",
+      "password": "5c22243406c9a8be1eb3a65c6172ca06dc1222f7979701f7a496e2c41c3ea4fe",
+      "name": "系统管理员",
+      "role": "admin",
+      "frozen": false,
+      "createdAt": "2026-06-20T13:07:14.8302265+08:00"
+    },
+    {
+      "id": "usr-777a8bc57a78",
+      "username": "finance",
+      "password": "",
+      "name": "财务人员",
+      "role": "finance",
+      "frozen": false,
+      "createdAt": "2026-06-20T13:07:14.8302265+08:00"
+    },
+    {
+      "id": "usr-02f361136f1f",
+      "username": "dispatcher",
+      "password": "cf44dc09cc2ab19435e8448b63a8d3e14b96b4ed66003c388bb0d54812407de5",
+      "name": "调度员",
+      "role": "dispatcher",
+      "frozen": false,
+      "createdAt": "2026-06-20T13:07:14.8302265+08:00"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "tok-f339bf450313",
+      "userId": "usr-02f361136f1f",
+      "username": "dispatcher",
+      "name": "调度员",
+      "role": "dispatcher",
+      "createdAt": "2026-06-20T13:13:55.1489355+08:00",
+      "expiresAt": "2026-06-20T21:13:55.1489355+08:00"
+    },
+    {
+      "token": "tok-d25951db8fdb",
+      "userId": "usr-642b620e5399",
+      "username": "admin",
+      "name": "系统管理员",
+      "role": "admin",
+      "createdAt": "2026-06-20T13:15:37.1172949+08:00",
+      "expiresAt": "2026-06-20T21:15:37.1172949+08:00"
+    }
+  ],
+  "pricingConfig": {
+    "baseFeeByVehicle": {
+      "bike": 1500,
+      "truck": 4600,
+      "van": 2800
+    },
+    "perKmRate": 420,
+    "weightFreeLimit": 100,
+    "perKgOverRate": 8,
+    "urgentSurchargeRate": 0.18,
+    "updatedAt": "2026-06-20T13:07:14.8302265+08:00",
+    "updatedBy": "system"
+  }
 }

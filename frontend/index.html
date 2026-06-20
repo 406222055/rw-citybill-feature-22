@@ -7,17 +7,49 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app">
+    <div id="loginPage" class="login-page">
+      <div class="login-box">
+        <h1>城配结算台</h1>
+        <p class="login-sub">订单、计费、出账、收款</p>
+        <form id="loginForm">
+          <label>
+            用户名
+            <input name="username" required placeholder="请输入用户名" autocomplete="username" />
+          </label>
+          <label>
+            密码
+            <input name="password" type="password" required placeholder="请输入密码" autocomplete="current-password" />
+          </label>
+          <button type="submit">登录</button>
+          <p id="loginMsg" class="message"></p>
+          <div class="login-hint">
+            <p>测试账号：</p>
+            <p>admin / admin123（管理员）</p>
+            <p>finance / finance123（财务）</p>
+            <p>dispatcher / dispatcher123（调度员）</p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="appPage" class="app hidden">
       <aside class="sidebar">
         <div>
           <div class="brand">城配结算台</div>
           <div class="sub">订单、计费、出账、收款</div>
         </div>
         <nav>
-          <a href="#orders">订单</a>
-          <a href="#settlements">结算</a>
-          <a href="#audit">记录</a>
+          <a href="#orders" class="nav-link" data-perm="order:view">订单</a>
+          <a href="#settlements" class="nav-link" data-perm="settlement:view">结算</a>
+          <a href="#audit" class="nav-link" data-perm="audit:view">记录</a>
+          <a href="#pricing" class="nav-link" data-perm="pricing:config">费率配置</a>
+          <a href="#users" class="nav-link" data-perm="user:manage">用户管理</a>
         </nav>
+        <div class="user-info">
+          <div class="user-name" id="userName"></div>
+          <div class="user-role" id="userRole"></div>
+          <button id="logoutBtn" class="ghost small">退出登录</button>
+        </div>
       </aside>
 
       <main class="content">
@@ -31,94 +63,213 @@
 
         <section class="stats" id="stats"></section>
 
-        <section class="workspace">
-          <form id="orderForm" class="panel">
-            <div class="panel-head">
-              <h2>新建订单</h2>
-              <span>自动计算应收</span>
-            </div>
-            <label>
-              客户名称
-              <input name="customerName" required placeholder="例如：锦城生鲜" />
-            </label>
-            <div class="grid2">
+        <section id="ordersView" class="view-section">
+          <section class="workspace">
+            <form id="orderForm" class="panel" data-perm="order:create">
+              <div class="panel-head">
+                <h2>新建订单</h2>
+                <span>自动计算应收</span>
+              </div>
               <label>
-                起点
-                <input name="origin" required placeholder="仓库或门店" />
+                客户名称
+                <input name="customerName" required placeholder="例如：锦城生鲜" />
+              </label>
+              <div class="grid2">
+                <label>
+                  起点
+                  <input name="origin" required placeholder="仓库或门店" />
+                </label>
+                <label>
+                  终点
+                  <input name="destination" required placeholder="配送地址" />
+                </label>
+              </div>
+              <div class="grid3">
+                <label>
+                  车型
+                  <select name="vehicleType">
+                    <option value="bike">电动车</option>
+                    <option value="van" selected>面包车</option>
+                    <option value="truck">厢货</option>
+                  </select>
+                </label>
+                <label>
+                  公里数
+                  <input name="distanceKm" type="number" min="0.1" step="0.1" required value="12" />
+                </label>
+                <label>
+                  重量 kg
+                  <input name="weightKg" type="number" min="1" step="1" required value="180" />
+                </label>
+              </div>
+              <label class="check">
+                <input name="urgent" type="checkbox" />
+                <span>加急配送</span>
               </label>
               <label>
-                终点
-                <input name="destination" required placeholder="配送地址" />
+                备注
+                <textarea name="remark" rows="3" placeholder="装卸、温控、回单等说明"></textarea>
               </label>
-            </div>
-            <div class="grid3">
-              <label>
-                车型
-                <select name="vehicleType">
-                  <option value="bike">电动车</option>
-                  <option value="van" selected>面包车</option>
-                  <option value="truck">厢货</option>
-                </select>
-              </label>
-              <label>
-                公里数
-                <input name="distanceKm" type="number" min="0.1" step="0.1" required value="12" />
-              </label>
-              <label>
-                重量 kg
-                <input name="weightKg" type="number" min="1" step="1" required value="180" />
-              </label>
-            </div>
-            <label class="check">
-              <input name="urgent" type="checkbox" />
-              <span>加急配送</span>
-            </label>
-            <label>
-              备注
-              <textarea name="remark" rows="3" placeholder="装卸、温控、回单等说明"></textarea>
-            </label>
-            <button type="submit">创建并计费</button>
-            <p id="formMsg" class="message"></p>
-          </form>
+              <button type="submit">创建并计费</button>
+              <p id="formMsg" class="message"></p>
+            </form>
 
-          <section id="orders" class="panel wide">
+            <section id="orders" class="panel wide" data-perm="order:view">
+              <div class="panel-head">
+                <h2>订单列表</h2>
+                <span id="orderCount"></span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>订单</th>
+                      <th>客户</th>
+                      <th>线路</th>
+                      <th>费用</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orderRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+        </section>
+
+        <section id="settlementsView" class="view-section hidden">
+          <section class="bottom-grid">
+            <section id="settlements" class="panel" data-perm="settlement:view">
+              <div class="panel-head">
+                <h2>结算单</h2>
+                <div>
+                  <span>待收与已收</span>
+                  <button id="exportBtn" class="ghost small" data-perm="settlement:export" style="margin-left: 12px;">导出对账单</button>
+                </div>
+              </div>
+              <div id="settlementList" class="list"></div>
+            </section>
+
+            <section id="audit" class="panel" data-perm="audit:view">
+              <div class="panel-head">
+                <h2>操作记录</h2>
+                <span>关键动作留痕</span>
+              </div>
+              <div id="auditList" class="list"></div>
+            </section>
+          </section>
+        </section>
+
+        <section id="auditView" class="view-section hidden">
+          <section id="auditFull" class="panel" data-perm="audit:view">
             <div class="panel-head">
-              <h2>订单列表</h2>
-              <span id="orderCount"></span>
+              <h2>完整操作记录</h2>
+              <span>所有关键动作</span>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>订单</th>
-                    <th>客户</th>
-                    <th>线路</th>
-                    <th>费用</th>
-                    <th>状态</th>
-                    <th>操作</th>
-                  </tr>
-                </thead>
-                <tbody id="orderRows"></tbody>
-              </table>
+            <div id="auditFullList" class="list"></div>
+          </section>
+        </section>
+
+        <section id="pricingView" class="view-section hidden">
+          <section id="pricing" class="panel" data-perm="pricing:config">
+            <div class="panel-head">
+              <h2>费率配置</h2>
+              <span>计费规则管理</span>
+            </div>
+            <form id="pricingForm">
+              <h3>车型基础费用（分）</h3>
+              <div class="grid3">
+                <label>
+                  电动车
+                  <input name="baseBike" type="number" min="0" required />
+                </label>
+                <label>
+                  面包车
+                  <input name="baseVan" type="number" min="0" required />
+                </label>
+                <label>
+                  厢货
+                  <input name="baseTruck" type="number" min="0" required />
+                </label>
+              </div>
+              <h3>里程与重量</h3>
+              <div class="grid3">
+                <label>
+                  每公里费率（分）
+                  <input name="perKmRate" type="number" min="1" required />
+                </label>
+                <label>
+                  重量免费阈值（kg）
+                  <input name="weightFreeLimit" type="number" min="0" step="0.1" required />
+                </label>
+                <label>
+                  超重每kg费率（分）
+                  <input name="perKgOverRate" type="number" min="1" required />
+                </label>
+              </div>
+              <label>
+                加急附加费率（如 0.18 表示 18%）
+                <input name="urgentRate" type="number" min="0" step="0.01" required />
+              </label>
+              <p id="pricingMsg" class="message"></p>
+              <button type="submit">保存配置</button>
+            </form>
+            <div class="pricing-info">
+              <p>最后更新：<span id="pricingUpdatedAt"></span></p>
+              <p>更新人：<span id="pricingUpdatedBy"></span></p>
             </div>
           </section>
         </section>
 
-        <section class="bottom-grid">
-          <section id="settlements" class="panel">
+        <section id="usersView" class="view-section hidden">
+          <section id="users" class="panel" data-perm="user:manage">
             <div class="panel-head">
-              <h2>结算单</h2>
-              <span>待收与已收</span>
+              <h2>用户管理</h2>
+              <span>用户与角色管理</span>
             </div>
-            <div id="settlementList" class="list"></div>
-          </section>
-
-          <section id="audit" class="panel">
-            <div class="panel-head">
-              <h2>操作记录</h2>
-              <span>关键动作留痕</span>
+            <form id="userForm" class="user-create-form">
+              <h3>创建新用户</h3>
+              <div class="grid3">
+                <label>
+                  用户名
+                  <input name="username" required />
+                </label>
+                <label>
+                  密码
+                  <input name="password" type="password" required />
+                </label>
+                <label>
+                  姓名
+                  <input name="name" required />
+                </label>
+              </div>
+              <label>
+                角色
+                <select name="role">
+                  <option value="dispatcher">调度员</option>
+                  <option value="finance">财务</option>
+                  <option value="admin">管理员</option>
+                </select>
+              </label>
+              <button type="submit">创建用户</button>
+              <p id="userMsg" class="message"></p>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>用户名</th>
+                    <th>姓名</th>
+                    <th>角色</th>
+                    <th>状态</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="userRows"></tbody>
+              </table>
             </div>
-            <div id="auditList" class="list"></div>
           </section>
         </section>
       </main>
