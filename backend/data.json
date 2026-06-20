@@ -35,8 +35,9 @@
       "weightFee": 6080,
       "urgentFee": 4281,
       "totalFee": 28065,
-      "status": "draft",
-      "createdAt": "2026-06-20T11:37:14.8302265+08:00"
+      "status": "cancelled",
+      "createdAt": "2026-06-20T11:37:14.8302265+08:00",
+      "cancelledAt": "2026-06-20T15:28:00.6623381+08:00"
     }
   ],
   "settlements": [],
@@ -72,6 +73,15 @@
       "action": "user_role",
       "message": "修改用户角色：finance（调度员 → 财务）",
       "createdAt": "2026-06-20T13:16:23.9016488+08:00"
+    },
+    {
+      "id": "log-6593d8ed965a",
+      "orderId": "ord-03c661d853df",
+      "userId": "usr-02f361136f1f",
+      "userName": "调度员",
+      "action": "cancel",
+      "message": "取消订单",
+      "createdAt": "2026-06-20T15:28:00.6623381+08:00"
     }
   ],
   "users": [
@@ -114,13 +124,13 @@
       "expiresAt": "2026-06-20T21:15:37.1172949+08:00"
     },
     {
-      "token": "tok-28c74520dc1e",
+      "token": "tok-cc61509b5da8",
       "userId": "usr-02f361136f1f",
       "username": "dispatcher",
       "name": "调度员",
       "role": "dispatcher",
-      "createdAt": "2026-06-20T13:53:08.3534283+08:00",
-      "expiresAt": "2026-06-20T21:53:08.3534283+08:00"
+      "createdAt": "2026-06-20T15:27:59.6729774+08:00",
+      "expiresAt": "2026-06-20T23:27:59.6729774+08:00"
     }
   ],
   "pricingConfig": {

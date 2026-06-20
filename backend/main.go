@@ -35,18 +35,18 @@ const (
 	RoleFinance    Role = "finance"
 	RoleAdmin      Role = "admin"
 
-	PermOrderCreate    Permission = "order:create"
-	PermOrderView      Permission = "order:view"
-	PermOrderCancel    Permission = "order:cancel"
-	PermOrderSettle    Permission = "order:settle"
-	PermOrderPay       Permission = "order:pay"
-	PermOrderRefund    Permission = "order:refund"
-	PermSettlementView Permission = "settlement:view"
+	PermOrderCreate      Permission = "order:create"
+	PermOrderView        Permission = "order:view"
+	PermOrderCancel      Permission = "order:cancel"
+	PermOrderSettle      Permission = "order:settle"
+	PermOrderPay         Permission = "order:pay"
+	PermOrderRefund      Permission = "order:refund"
+	PermSettlementView   Permission = "settlement:view"
 	PermSettlementExport Permission = "settlement:export"
-	PermPricingConfig  Permission = "pricing:config"
-	PermUserManage     Permission = "user:manage"
-	PermUserFreeze     Permission = "user:freeze"
-	PermAuditView      Permission = "audit:view"
+	PermPricingConfig    Permission = "pricing:config"
+	PermUserManage       Permission = "user:manage"
+	PermUserFreeze       Permission = "user:freeze"
+	PermAuditView        Permission = "audit:view"
 )
 
 var rolePermissions = map[Role][]Permission{
@@ -87,46 +87,46 @@ var roleNames = map[Role]string{
 }
 
 type Order struct {
-	ID             string      `json:"id"`
-	OrderNo        string      `json:"orderNo"`
-	CustomerName   string      `json:"customerName"`
-	Origin         string      `json:"origin"`
-	Destination    string      `json:"destination"`
-	VehicleType    string      `json:"vehicleType"`
-	DistanceKM     float64     `json:"distanceKm"`
-	WeightKG       float64     `json:"weightKg"`
-	Urgent         bool        `json:"urgent"`
-	Remark         string      `json:"remark"`
-	BaseFee        int         `json:"baseFee"`
-	DistanceFee    int         `json:"distanceFee"`
-	WeightFee      int         `json:"weightFee"`
-	UrgentFee      int         `json:"urgentFee"`
-	TotalFee       int         `json:"totalFee"`
-	Status         OrderStatus `json:"status"`
-	SettlementID   string      `json:"settlementId,omitempty"`
-	CreatedAt      time.Time   `json:"createdAt"`
-	SettledAt       *time.Time  `json:"settledAt,omitempty"`
-	PaidAt          *time.Time  `json:"paidAt,omitempty"`
-	CancelledAt     *time.Time  `json:"cancelledAt,omitempty"`
-	PaymentMethod   string      `json:"paymentMethod,omitempty"`
+	ID               string      `json:"id"`
+	OrderNo          string      `json:"orderNo"`
+	CustomerName     string      `json:"customerName"`
+	Origin           string      `json:"origin"`
+	Destination      string      `json:"destination"`
+	VehicleType      string      `json:"vehicleType"`
+	DistanceKM       float64     `json:"distanceKm"`
+	WeightKG         float64     `json:"weightKg"`
+	Urgent           bool        `json:"urgent"`
+	Remark           string      `json:"remark"`
+	BaseFee          int         `json:"baseFee"`
+	DistanceFee      int         `json:"distanceFee"`
+	WeightFee        int         `json:"weightFee"`
+	UrgentFee        int         `json:"urgentFee"`
+	TotalFee         int         `json:"totalFee"`
+	Status           OrderStatus `json:"status"`
+	SettlementID     string      `json:"settlementId,omitempty"`
+	CreatedAt        time.Time   `json:"createdAt"`
+	SettledAt        *time.Time  `json:"settledAt,omitempty"`
+	PaidAt           *time.Time  `json:"paidAt,omitempty"`
+	CancelledAt      *time.Time  `json:"cancelledAt,omitempty"`
+	PaymentMethod    string      `json:"paymentMethod,omitempty"`
 	SettlementRemark string      `json:"settlementRemark,omitempty"`
 }
 
 type Settlement struct {
-	ID            string    `json:"id"`
-	SettlementNo  string    `json:"settlementNo"`
-	OrderID       string    `json:"orderId"`
-	OrderNo       string    `json:"orderNo"`
-	CustomerName  string    `json:"customerName"`
-	ReceivableFee int       `json:"receivableFee"`
-	Status        string    `json:"status"`
-	CreatedAt     time.Time `json:"createdAt"`
+	ID            string     `json:"id"`
+	SettlementNo  string     `json:"settlementNo"`
+	OrderID       string     `json:"orderId"`
+	OrderNo       string     `json:"orderNo"`
+	CustomerName  string     `json:"customerName"`
+	ReceivableFee int        `json:"receivableFee"`
+	Status        string     `json:"status"`
+	CreatedAt     time.Time  `json:"createdAt"`
 	PaidAt        *time.Time `json:"paidAt,omitempty"`
 	RefundedAt    *time.Time `json:"refundedAt,omitempty"`
-	PaymentMethod string    `json:"paymentMethod,omitempty"`
-	Remark        string    `json:"remark,omitempty"`
-	RefundReason  string    `json:"refundReason,omitempty"`
-	RefundedBy    string    `json:"refundedBy,omitempty"`
+	PaymentMethod string     `json:"paymentMethod,omitempty"`
+	Remark        string     `json:"remark,omitempty"`
+	RefundReason  string     `json:"refundReason,omitempty"`
+	RefundedBy    string     `json:"refundedBy,omitempty"`
 }
 
 type AuditLog struct {
@@ -140,13 +140,13 @@ type AuditLog struct {
 }
 
 type User struct {
-	ID         string    `json:"id"`
-	Username   string    `json:"username"`
-	Password   string    `json:"password"`
-	Name       string    `json:"name"`
-	Role       Role      `json:"role"`
-	Frozen     bool      `json:"frozen"`
-	CreatedAt  time.Time `json:"createdAt"`
+	ID        string    `json:"id"`
+	Username  string    `json:"username"`
+	Password  string    `json:"password"`
+	Name      string    `json:"name"`
+	Role      Role      `json:"role"`
+	Frozen    bool      `json:"frozen"`
+	CreatedAt time.Time `json:"createdAt"`
 }
 
 type Session struct {
@@ -160,22 +160,22 @@ type Session struct {
 }
 
 type PricingConfig struct {
-	BaseFeeByVehicle   map[string]int `json:"baseFeeByVehicle"`
-	PerKMRate          int            `json:"perKmRate"`
-	WeightFreeLimit    float64        `json:"weightFreeLimit"`
-	PerKGOverRate      int            `json:"perKgOverRate"`
-	UrgentSurchargeRate float64       `json:"urgentSurchargeRate"`
-	UpdatedAt          time.Time      `json:"updatedAt"`
-	UpdatedBy          string         `json:"updatedBy"`
+	BaseFeeByVehicle    map[string]int `json:"baseFeeByVehicle"`
+	PerKMRate           int            `json:"perKmRate"`
+	WeightFreeLimit     float64        `json:"weightFreeLimit"`
+	PerKGOverRate       int            `json:"perKgOverRate"`
+	UrgentSurchargeRate float64        `json:"urgentSurchargeRate"`
+	UpdatedAt           time.Time      `json:"updatedAt"`
+	UpdatedBy           string         `json:"updatedBy"`
 }
 
 type StoreData struct {
-	Orders        []Order        `json:"orders"`
-	Settlements   []Settlement   `json:"settlements"`
-	AuditLogs     []AuditLog     `json:"auditLogs"`
-	Users         []User         `json:"users"`
-	Sessions      []Session      `json:"sessions"`
-	PricingConfig PricingConfig  `json:"pricingConfig"`
+	Orders        []Order       `json:"orders"`
+	Settlements   []Settlement  `json:"settlements"`
+	AuditLogs     []AuditLog    `json:"auditLogs"`
+	Users         []User        `json:"users"`
+	Sessions      []Session     `json:"sessions"`
+	PricingConfig PricingConfig `json:"pricingConfig"`
 }
 
 type App struct {
@@ -232,11 +232,11 @@ type updatePricingRequest struct {
 }
 
 type authContext struct {
-	UserID    string
-	Username  string
-	Name      string
-	Role      Role
-	Session   Session
+	UserID   string
+	Username string
+	Name     string
+	Role     Role
+	Session  Session
 }
 
 type contextKey string
@@ -466,11 +466,11 @@ func (a *App) withAuth(next http.HandlerFunc, requiredPerms ...Permission) http.
 
 		ctx := r.Context()
 		ctx = context.WithValue(ctx, authContextKey, authContext{
-			UserID:    user.ID,
-			Username:  user.Username,
-			Name:      user.Name,
-			Role:      user.Role,
-			Session:   *session,
+			UserID:   user.ID,
+			Username: user.Username,
+			Name:     user.Name,
+			Role:     user.Role,
+			Session:  *session,
 		})
 		next.ServeHTTP(w, r.WithContext(ctx))
 	}
@@ -662,6 +662,7 @@ func (a *App) handleOverview(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
+	auth := getAuth(r)
 	a.mu.Lock()
 	defer a.mu.Unlock()
 
@@ -683,15 +684,23 @@ func (a *App) handleOverview(w http.ResponseWriter, r *http.Request) {
 			cancelledOrders++
 		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
+
+	result := map[string]any{
 		"totalOrders":     totalOrders,
 		"draftOrders":     draftOrders,
-		"settledOrders":   settledOrders,
-		"paidOrders":      paidOrders,
 		"cancelledOrders": cancelledOrders,
-		"receivableFee":   receivable,
-		"paidFee":         paid,
-	})
+	}
+
+	if auth != nil && (hasPermission(auth.Role, PermSettlementView) ||
+		hasPermission(auth.Role, PermOrderSettle) ||
+		hasPermission(auth.Role, PermOrderPay)) {
+		result["settledOrders"] = settledOrders
+		result["paidOrders"] = paidOrders
+		result["receivableFee"] = receivable
+		result["paidFee"] = paid
+	}
+
+	writeJSON(w, http.StatusOK, result)
 }
 
 func (a *App) handleOrders(w http.ResponseWriter, r *http.Request) {
@@ -1046,12 +1055,12 @@ func (a *App) handlePricing(w http.ResponseWriter, r *http.Request) {
 		a.mu.Lock()
 		a.data.PricingConfig = PricingConfig{
 			BaseFeeByVehicle:    req.BaseFeeByVehicle,
-			PerKMRate:        req.PerKMRate,
-			WeightFreeLimit:  req.WeightFreeLimit,
-			PerKGOverRate:    req.PerKGOverRate,
+			PerKMRate:           req.PerKMRate,
+			WeightFreeLimit:     req.WeightFreeLimit,
+			PerKGOverRate:       req.PerKGOverRate,
 			UrgentSurchargeRate: req.UrgentSurchargeRate,
-			UpdatedAt:        time.Now(),
-			UpdatedBy:        auth.Name,
+			UpdatedAt:           time.Now(),
+			UpdatedBy:           auth.Name,
 		}
 		a.appendAuditWithUserLocked("", auth.UserID, auth.Name, "pricing", "更新费率配置")
 		err := a.saveLocked()

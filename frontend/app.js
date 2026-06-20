@@ -71,8 +71,13 @@ async function request(url, options = {}) {
   }
   if (res.status === 403) {
     const data = await res.json().catch(() => ({}));
-    alert(data.error || "权限不足，无法执行此操作");
-    throw new Error(data.error || "权限不足");
+    const isWriteOp = options.method && options.method !== "GET";
+    if (isWriteOp) {
+      alert(data.error || "权限不足，无法执行此操作");
+    }
+    const err = new Error(data.error || "权限不足");
+    err.silent = !isWriteOp;
+    throw err;
   }
   const contentType = res.headers.get("content-type");
   if (contentType && contentType.includes("text/csv")) {
@@ -160,7 +165,13 @@ function showView(viewName) {
     }
   });
 
-  if (viewName === "orders" || viewName === "settlements") {
+  if (viewName === "orders") {
+    if (hasPerm("settlement:view") || hasPerm("audit:view")) {
+      loadAll();
+    } else {
+      loadOrdersOnly();
+    }
+  } else if (viewName === "settlements") {
     loadAll();
   } else if (viewName === "audit") {
     loadAuditLogs();
@@ -171,21 +182,62 @@ function showView(viewName) {
   }
 }
 
+async function loadOrdersOnly() {
+  const promises = [];
+  let overviewData, ordersData;
+
+  promises.push(
+    request(api.overview)
+      .then((d) => { overviewData = d; })
+      .catch((e) => { if (!e.silent) console.error(e); }),
+    request(api.orders)
+      .then((d) => { ordersData = d; })
+      .catch((e) => { if (!e.silent) console.error(e); })
+  );
+
+  await Promise.all(promises);
+
+  if (overviewData) renderStats(overviewData);
+  if (ordersData) renderOrders(ordersData);
+}
+
 async function loadAll() {
-  try {
-    const [overview, orders, settlements, logs] = await Promise.all([
-      request(api.overview),
-      request(api.orders),
-      request(api.settlements),
-      request(api.auditLogs),
-    ]);
-    renderStats(overview);
-    renderOrders(orders);
-    renderSettlements(settlements);
-    renderAuditLogs(logs);
-  } catch (err) {
-    console.error(err);
+  const promises = [];
+  let overviewData, ordersData, settlementsData, logsData;
+
+  if (hasPerm("order:view")) {
+    promises.push(
+      request(api.overview)
+        .then((d) => { overviewData = d; })
+        .catch((e) => { if (!e.silent) console.error(e); }),
+      request(api.orders)
+        .then((d) => { ordersData = d; })
+        .catch((e) => { if (!e.silent) console.error(e); })
+    );
   }
+
+  if (hasPerm("settlement:view")) {
+    promises.push(
+      request(api.settlements)
+        .then((d) => { settlementsData = d; })
+        .catch((e) => { if (!e.silent) console.error(e); })
+    );
+  }
+
+  if (hasPerm("audit:view")) {
+    promises.push(
+      request(api.auditLogs)
+        .then((d) => { logsData = d; })
+        .catch((e) => { if (!e.silent) console.error(e); })
+    );
+  }
+
+  await Promise.all(promises);
+
+  if (overviewData) renderStats(overviewData);
+  if (ordersData) renderOrders(ordersData);
+  if (settlementsData) renderSettlements(settlementsData);
+  if (logsData) renderAuditLogs(logsData);
 }
 
 async function loadAuditLogs() {
@@ -218,10 +270,17 @@ async function loadUsers() {
 function renderStats(data) {
   const items = [
     ["订单总数", data.totalOrders],
-    ["待结应收", money(data.receivableFee)],
-    ["已收金额", money(data.paidFee)],
-    ["待收订单", data.settledOrders],
+    ["待结算", data.draftOrders],
   ];
+  if (data.settledOrders !== undefined && (hasPerm("settlement:view") || hasPerm("order:settle"))) {
+    items.push(["待收订单", data.settledOrders]);
+  }
+  if (data.receivableFee !== undefined && (hasPerm("settlement:view") || hasPerm("order:settle"))) {
+    items.push(["待结应收", money(data.receivableFee)]);
+  }
+  if (data.paidFee !== undefined && (hasPerm("order:pay") || hasPerm("settlement:view"))) {
+    items.push(["已收金额", money(data.paidFee)]);
+  }
   document.querySelector("#stats").innerHTML = items
     .map(([label, value]) => `<div class="stat"><span>${label}</span><strong>${value}</strong></div>`)
     .join("");
@@ -472,13 +531,19 @@ async function runAction(action) {
   try {
     await action();
     const hash = window.location.hash.substring(1) || "orders";
-    if (hash === "orders" || hash === "settlements") {
+    if (hash === "orders") {
+      if (hasPerm("settlement:view") || hasPerm("audit:view")) {
+        await loadAll();
+      } else {
+        await loadOrdersOnly();
+      }
+    } else if (hash === "settlements") {
       await loadAll();
     } else if (hash === "audit") {
       await loadAuditLogs();
     }
   } catch (err) {
-    if (err.message !== "权限不足") {
+    if (!err.silent && err.message !== "权限不足") {
       alert(err.message);
     }
   }
@@ -542,7 +607,13 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 document.getElementById("logoutBtn").addEventListener("click", logout);
 document.getElementById("refreshBtn").addEventListener("click", () => {
   const hash = window.location.hash.substring(1) || "orders";
-  if (hash === "orders" || hash === "settlements") {
+  if (hash === "orders") {
+    if (hasPerm("settlement:view") || hasPerm("audit:view")) {
+      loadAll();
+    } else {
+      loadOrdersOnly();
+    }
+  } else if (hash === "settlements") {
     loadAll();
   } else if (hash === "audit") {
     loadAuditLogs();
@@ -577,9 +648,13 @@ document.getElementById("orderForm").addEventListener("submit", async (e) => {
     form.distanceKm.value = "12";
     form.weightKg.value = "180";
     msg.textContent = "订单已创建，费用已计算。";
-    await loadAll();
+    if (hasPerm("settlement:view") || hasPerm("audit:view")) {
+      await loadAll();
+    } else {
+      await loadOrdersOnly();
+    }
   } catch (err) {
-    if (err.message !== "权限不足") {
+    if (!err.silent && err.message !== "权限不足") {
       msg.textContent = err.message;
     }
   }
