@@ -54,8 +54,6 @@ var rolePermissions = map[Role][]Permission{
 		PermOrderCreate,
 		PermOrderView,
 		PermOrderCancel,
-		PermSettlementView,
-		PermAuditView,
 	},
 	RoleFinance: {
 		PermOrderView,
@@ -452,7 +450,7 @@ func (a *App) withAuth(next http.HandlerFunc, requiredPerms ...Permission) http.
 			return
 		}
 
-		if r.Method == http.MethodPost || r.Method == http.MethodPut || r.Method == http.MethodDelete {
+		if len(requiredPerms) > 0 {
 			hasAnyPerm := false
 			for _, perm := range requiredPerms {
 				if hasPermission(user.Role, perm) {

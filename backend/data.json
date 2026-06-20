@@ -105,15 +105,6 @@
   ],
   "sessions": [
     {
-      "token": "tok-f339bf450313",
-      "userId": "usr-02f361136f1f",
-      "username": "dispatcher",
-      "name": "调度员",
-      "role": "dispatcher",
-      "createdAt": "2026-06-20T13:13:55.1489355+08:00",
-      "expiresAt": "2026-06-20T21:13:55.1489355+08:00"
-    },
-    {
       "token": "tok-d25951db8fdb",
       "userId": "usr-642b620e5399",
       "username": "admin",
@@ -121,6 +112,15 @@
       "role": "admin",
       "createdAt": "2026-06-20T13:15:37.1172949+08:00",
       "expiresAt": "2026-06-20T21:15:37.1172949+08:00"
+    },
+    {
+      "token": "tok-28c74520dc1e",
+      "userId": "usr-02f361136f1f",
+      "username": "dispatcher",
+      "name": "调度员",
+      "role": "dispatcher",
+      "createdAt": "2026-06-20T13:53:08.3534283+08:00",
+      "expiresAt": "2026-06-20T21:53:08.3534283+08:00"
     }
   ],
   "pricingConfig": {
